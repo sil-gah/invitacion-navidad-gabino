@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b18">
+  <title>¡Feliz Navidad! - Una pequeña dosis de magia</title>
+  <link rel="stylesheet" href="navidad.css">
+  <script src="navidad.js" defer></script>
+</head>
+<body>
+  <main class="tarjeta">
+    <div class="nieve" aria-hidden="true">
+      <span class="copo copo1">❄</span><span class="copo copo2">✦</span>
+      <span class="copo copo3">❄</span><span class="copo copo4">✦</span>
+      <span class="copo copo5">❄</span><span class="copo copo6">✦</span>
+      <span class="copo copo7">❄</span><span class="copo copo8">✦</span>
+      <span class="copo copo9">✧</span><span class="copo copo10">❄</span>
+    </div>
+    <p class="encabezado">UNA PEQUEÑA DOSIS DE MAGIA</p>
+    <section class="principal">
+      <figure class="ilustracion">
+        <img src="imagenes/foto-navidad.jpg" alt="Fotografía navideña de una mujer sosteniendo un regalo">
+      </figure>
+      <div class="contenido">
+        <h1>¡Feliz Navidad!</h1>
+        <p class="mensaje">Hay regalos que no caben debajo del árbol...</p>
+        <p class="felices"><span>* * *</span> ¡Felices Fiestas! <span>* * *</span></p>
+        <p class="firma">Con cariño, <strong>Gabino Silva Loyola</strong></p>
+        <button id="abrir-regalo" class="boton-regalo" type="button">Abrir Mi regalo</button>
+        <p class="ayuda-audio" id="estado-audio" aria-live="polite">Pulsa el botón para descubrir tu regalo y activar la música.</p>
+      </div>
+    </section>
+    <p class="pie">Diciembre 2026</p>
+    <audio id="musica-navidad" loop preload="auto">
+      <source src="audio/musica-navidad.mp3" type="audio/mpeg">
+      Tu navegador no puede reproducir este audio.
+    </audio>
+  </main>
+  <dialog class="ventana-regalo" id="ventana-regalo" aria-labelledby="titulo-regalo">
+    <button class="cerrar" id="cerrar-regalo" type="button" aria-label="Cerrar">×</button>
+    <h2 id="titulo-regalo">¡Una sorpresa para ti!</h2>
+    <img src="imagenes/regalo-navideno.jpg" alt="Ilustración navideña de un muñeco de nieve junto a un árbol y regalos">
+    <p>Que la magia de la Navidad llene tu hogar de alegría, amor y momentos inolvidables.</p>
+    <p class="firma-modal">¡Felices fiestas!</p>
+  </dialog>
+</body>
+</html>
