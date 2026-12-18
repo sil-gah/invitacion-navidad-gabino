@@ -1,0 +1,48 @@
+name: Publicar invitacion navidena en GitHub Pages
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo del proyecto
+        uses: actions/checkout@v4
+      - name: Recuperar y preparar recursos multimedia
+        run: |
+          set -euo pipefail
+          mkdir -p dist/imagenes dist/audio
+          curl -fL "https://raw.githubusercontent.com/sil-gah/tarjeta-navida-gabino/main/Tarjeta_Navidad_Gabino_lista_para_GitHub.zip" -o /tmp/recursos-navidad.zip
+          mkdir -p /tmp/recursos-navidad
+          unzip -o /tmp/recursos-navidad.zip -d /tmp/recursos-navidad
+          foto="$(find /tmp/recursos-navidad -type f -name 'ilustracion_navidad.jpg' -print -quit)"
+          ilustracion="$(find /tmp/recursos-navidad -type f -name 'ilustracion_navidad2.jpg' -print -quit)"
+          audio="$(find /tmp/recursos-navidad -type f -name 'musica_navidad.mp3' -print -quit)"
+          test -n "$foto" && test -n "$ilustracion" && test -n "$audio"
+          cp "$foto" dist/imagenes/foto-navidad.jpg
+          cp "$ilustracion" dist/imagenes/regalo-navideno.jpg
+          cp "$audio" dist/audio/musica-navidad.mp3
+          cp index.html navidad.css navidad.js dist/
+          echo "Recursos listos:"
+          find dist -type f -printf '%P (%s bytes)\n' | sort
+          test -s dist/imagenes/foto-navidad.jpg
+          test -s dist/imagenes/regalo-navideno.jpg
+          test -s dist/audio/musica-navidad.mp3
+      - name: Subir archivos para Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
